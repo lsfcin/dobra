@@ -8,3 +8,9 @@ node_modules/
 .mypy_cache/
 .pytest_cache/
 dobra/dobra/
+
+# Generated interface stubs — local cache only
+**/*.pyi
+**/*.d.ts
+**/*.dart.api
+**/*.texif
