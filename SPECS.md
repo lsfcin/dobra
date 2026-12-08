@@ -143,3 +143,28 @@ at the same time.
 - Every module folder has `__init__.py` facade; cross-module imports only via facades
   (workspace hook enforces).
 - Benchmark configs and results: `eval/` (prereg in EVAL.md), raw outputs under `runs/`.
+
+
+## Thesis & Kinship
+
+Dobra ("fold", PT) tests one claim: consumer-grade small models (≤6GB VRAM), orchestrated by explicit context folding, can match frontier LLMs on long-horizon tasks when time is not constrained. Orchestration lives in Python code, not in model prompts — models only do leaf-level cognition.
+
+**Kinship with `/craft`** (`core/flows/craft/craft.md`): dobra's task-tree runner is the *parallel-fan-out* primitive that `/craft` lacks (cross-repo flows parallelize, same-repo flows fight, per the craft `## Field Practice` notes). `/craft` uses one Carry block per sequential chain; dobra uses folded task-tree context — Voyager's "lifelong learning" vision (Wang et al. 2023, <https://arxiv.org/abs/2305.16291>) made durable via files. LATM's two-level cost-spreading (Cai et al. 2023, <https://arxiv.org/abs/2305.17126>) applies to both: frontier-level orchestrators, SLM-level leaves. The two projects share a thesis — **the artifact is the memory** — and should converge on a shared Carry-block / folded-context convention. See `core/flows/craft/prior-art.md` for the citation chain shared by both.
+
+## Session Protocol — mandatory for every agent session
+
+**Start:**
+1. Read [SPECS.md](SPECS.md) — architecture constitution. Never edit code that contradicts it.
+2. Read [ROADMAP.md](ROADMAP.md) — Status line + active milestone only. Ignore later milestones.
+3. Session touches a design decision or produces a measurable result? Read § Twin above and do its duties.
+
+**Work:**
+- One ROADMAP task per session (trivial fixes exempt). Task is done only when its acceptance command passes — run it, paste output, then check the box.
+- New idea mid-task → one line in [IDEAS.md](IDEAS.md), then back to task. Never implement it now.
+- Architecture change → new entry in [DECISIONS.md](DECISIONS.md) FIRST (check `invalidated-if` of existing decisions), then code.
+- Phase gate: milestone N+1 tasks are LOCKED while milestone N has unchecked acceptance boxes.
+
+**End:**
+- Update ROADMAP checkboxes; delete finished milestones (git is the history).
+- If a result is paper-relevant (any measured number, any decision with literature basis) → § Twin duty: file a P-task in the paper ROADMAP inbox.
+- `/handoff` with next task id.
